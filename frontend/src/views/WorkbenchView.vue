@@ -19,6 +19,9 @@
       </div>
     </header>
 
+    <!-- 水质采样专属：监测仪离线读数文件导入 + 仪器匹配回执逐瓶签收 -->
+    <InstrumentImportPanel v-if="meta.key === 'water_sample'" @refresh="reload" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -109,6 +112,7 @@ import {
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
 import { enqueueOffline, isOnline, getOfflineQueue, syncOfflineQueue } from '@/utils/offline-queue'
+import InstrumentImportPanel from './InstrumentImportPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

@@ -220,8 +220,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "安装位置": "淠河上游水库", "校准日期": "2026-08-15",
             "登记编号": "DEVI-AQ-001", "负责人": "张巡护",
             "生效版本": "v1.0", "备注说明": "每季度校准一次"
-        },
-        {
+        },        {
             "id": 2, "status": "已确认", "pending": False, "abnormal": True,
             "设备编号": "DEVI-WL-002", "设备类型": "水位传感器",
             "安装位置": "淮河入河口", "校准日期": "2026-07-20",
@@ -490,4 +489,12 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "生效版本": "v1.0", "备注说明": "龙子湖新增界桩"
         },
     ],
+    # ── 监测仪离线读数导入 / 仪器匹配回执 / 时间依据 / 设备校准请求 ──
+    # 运行期由 InstrumentImportService 写入；空列表仅用于在 modules 表中占位，
+    # 使 store.edit 的 UPDATE 能命中新模块。
+    "instrument_import": [],
+    "instrument_receipt": [],
+    "time_evidence": [],
+    "calibration_request": [],
+    "instrument_config": [],
 }
